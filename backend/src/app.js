@@ -12,5 +12,3 @@ app.use(express.json());
 app.listen(PORT, () => {
     console.log("running")
 })
-
-pool.query("SELECT NOW()")
