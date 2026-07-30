@@ -1,42 +1,42 @@
-# Short URL Form UI Design
+# 短網址表單 UI 設計規格
 
-## Goal
+## 目標
 
-Recreate the supplied short-URL form screenshot as a static Vue 3 interface using Tailwind CSS. No interactions, validation, state handling, or API integration are included.
+使用 Vue 3 與 Tailwind CSS，將使用者提供的短網址表單截圖重製成靜態介面。本次不包含互動功能、欄位驗證、狀態處理或 API 串接。
 
-## Chosen approach
+## 採用方案
 
-Use one focused Vue single-file component with Tailwind utility classes and small inline SVG icons.
+使用一個職責明確的 Vue 單一檔案元件，搭配 Tailwind 工具類別及少量內嵌 SVG 圖示。
 
-Alternatives considered:
+曾考慮的替代方案：
 
-- Split every field into a child component. This adds indirection without reuse benefits for a single small form.
-- Recreate the screen with extensive custom CSS. This can match the screenshot but underuses the project's existing Tailwind setup.
+- 將每個欄位拆成獨立子元件。對於單一且規模較小的表單，這會增加程式結構的複雜度，卻沒有明顯的重複使用效益。
+- 使用大量自訂 CSS 重製畫面。雖然同樣能貼近截圖，但無法充分利用專案既有的 Tailwind 設定。
 
-The chosen approach keeps the implementation compact while preserving clear markup and responsive behavior.
+採用的方案能讓程式保持精簡，同時維持清楚的標記結構與響應式行為。
 
-## Layout
+## 版面配置
 
-- The page uses the pale gray background shown in the reference.
-- On desktop, the first row uses three columns: URL, short URL, and password.
-- The URL column is approximately twice the width of each secondary column.
-- Labels, controls, helper copy, note area, checkbox row, and bottom divider follow the spacing and alignment of the reference.
-- On narrow screens, the three fields stack vertically so labels and helper text remain readable.
+- 頁面使用參考圖中的淺灰色背景。
+- 桌面版第一列採用三欄配置：連結、短網址及密碼保護。
+- 連結欄位的寬度約為另外兩個欄位各自寬度的兩倍。
+- 標籤、輸入控制項、輔助說明、備註區域、核取方塊列及底部分隔線，皆依照參考圖的間距與對齊方式呈現。
+- 在較窄的螢幕上，三個欄位會改為垂直排列，確保標籤與輔助說明容易閱讀。
 
-## Visual details
+## 視覺細節
 
-- Inputs and the note area use white backgrounds, subtle gray borders, and restrained corner rounding.
-- Text uses a compact sans-serif stack with muted slate-gray colors.
-- The copy and eye symbols are inline SVG icons so no icon dependency is required.
-- The information badge beside the note label uses a small dark pill treatment.
-- The enabled checkbox is rendered checked to match the screenshot.
+- 輸入框與備註區域使用白色背景、淡灰色邊框及輕微圓角。
+- 文字使用緊湊的無襯線字型，並採用低彩度的灰藍色系。
+- 複製與眼睛圖示使用內嵌 SVG，因此不需要額外安裝圖示套件。
+- 備註說明旁的資訊標籤使用深色的小型膠囊樣式。
+- 「是否啟用」核取方塊預設顯示為已勾選，以符合參考截圖。
 
-## Behavior and data flow
+## 行為與資料流
 
-There is no behavior or data flow. Inputs are presentational and do not use Vue state, event handlers, validation, submission, or network requests.
+本畫面沒有任何功能行為或資料流。所有輸入欄位僅供呈現，不使用 Vue 狀態、事件處理、欄位驗證、表單送出或網路請求。
 
-## Verification
+## 驗證方式
 
-- Run the production build to confirm Vue and Tailwind compile.
-- Inspect the rendered page at desktop and narrow viewport widths.
-- Compare hierarchy, proportions, spacing, colors, icons, and wrapping against the supplied screenshot.
+- 執行正式環境建置，確認 Vue 與 Tailwind 能正常編譯。
+- 分別以桌面與窄螢幕尺寸檢查實際渲染畫面。
+- 對照使用者提供的截圖，檢查資訊層級、比例、間距、色彩、圖示及文字換行情形。
