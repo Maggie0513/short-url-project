@@ -15,9 +15,8 @@
           <input
             id="destination-url"
             type="url"
-            readonly
             placeholder="請輸入或貼上完整的網址"
-            class="h-[38px] w-full rounded-[2px] border border-[#d3d3dc] bg-white px-3 text-sm text-[#55566a] outline-none placeholder:text-[#a2a4b7]"
+            class="h-[38px] w-full rounded-[2px] border border-[#d3d3dc] bg-white px-3 text-sm text-[#55566a] outline-none placeholder:text-[#a2a4b7] focus-visible:border-[#77798f] focus-visible:ring-1 focus-visible:ring-[#77798f]/30"
           >
           <p class="text-xs leading-[1.45] md:text-[11px]">
             貼上的網址若包括 utm 標籤，會自動解析並使用 Google Analytics 功能
@@ -35,9 +34,8 @@
             <input
               id="short-url"
               type="text"
-              readonly
               aria-describedby="short-url-help"
-              class="h-[38px] w-full rounded-[2px] border border-[#d3d3dc] bg-white px-3 pr-10 text-sm outline-none"
+              class="h-[38px] w-full rounded-[2px] border border-[#d3d3dc] bg-white px-3 pr-10 text-sm outline-none focus-visible:border-[#77798f] focus-visible:ring-1 focus-visible:ring-[#77798f]/30"
             >
             <span
               aria-hidden="true"
@@ -74,9 +72,8 @@
             <input
               id="password"
               type="password"
-              readonly
               aria-describedby="password-help"
-              class="h-[38px] w-full rounded-[2px] border border-[#d3d3dc] bg-white px-3 pr-10 text-sm outline-none"
+              class="h-[38px] w-full rounded-[2px] border border-[#d3d3dc] bg-white px-3 pr-10 text-sm outline-none focus-visible:border-[#77798f] focus-visible:ring-1 focus-visible:ring-[#77798f]/30"
             >
             <span
               aria-hidden="true"
@@ -132,25 +129,14 @@
         />
       </div>
 
-      <div class="mt-3 flex w-fit items-center gap-2 text-sm font-medium">
-        <span
-          aria-hidden="true"
-          class="flex size-5 items-center justify-center rounded-[2px] bg-[#25202c] text-white"
+      <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm font-medium">
+        <input
+          type="checkbox"
+          checked
+          class="size-5 cursor-pointer accent-[#25202c]"
         >
-          <svg
-            viewBox="0 0 20 20"
-            fill="none"
-            class="size-4"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2.3"
-          >
-            <path d="m4 10 4 4 8-9" />
-          </svg>
-        </span>
         是否啟用
-      </div>
+      </label>
 
       <div class="mt-4 border-t border-[#dedee5]" />
     </section>
