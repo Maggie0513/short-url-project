@@ -124,8 +124,7 @@
         </div>
         <textarea
           id="note"
-          readonly
-          class="block h-[61px] w-full resize-none rounded-[2px] border border-[#d3d3dc] bg-white px-3 py-2 text-sm outline-none"
+          class="block h-[61px] w-full resize-none rounded-[2px] border border-[#d3d3dc] bg-white px-3 py-2 text-sm outline-none focus-visible:border-[#77798f] focus-visible:ring-1 focus-visible:ring-[#77798f]/30"
         />
       </div>
 
