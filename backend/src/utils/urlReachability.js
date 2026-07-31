@@ -114,7 +114,12 @@ function defaultRequestStatus(url, target, timeoutMs) {
             }
         };
         const request = transport.get(url, {
-            lookup(_hostname, _options, callback) {
+            lookup(_hostname, options, callback) {
+                if (options?.all) {
+                    callback(null, [target]);
+                    return;
+                }
+
                 callback(null, target.address, target.family);
             },
         }, (response) => {

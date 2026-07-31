@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
+import https from "node:https";
 import express from "express";
 import pool from "../src/config/db.js";
 import { isUrlReachable } from "../src/utils/urlReachability.js";
@@ -9,6 +11,47 @@ const {
     createUrlRouter,
 } = await import("../src/routes/urlRoutes.js");
 const publicAddresses = [{ address: "93.184.216.34", family: 4 }];
+
+test("Node 24 all-address lookup can reach a public HTTPS hostname", async () => {
+    const originalGet = https.get;
+
+    https.get = (_url, options, onResponse) => {
+        const request = new EventEmitter();
+        request.destroy = () => {};
+
+        queueMicrotask(() => {
+            options.lookup(
+                "example.com",
+                { all: true },
+                (error, addresses) => {
+                    if (error || !Array.isArray(addresses)) {
+                        request.emit("error", new Error(
+                            "lookup must return an address array",
+                        ));
+                        return;
+                    }
+
+                    onResponse({
+                        statusCode: 200,
+                        destroy() {},
+                    });
+                },
+            );
+        });
+
+        return request;
+    };
+
+    try {
+        const result = await isUrlReachable("https://example.com", {
+            resolveAddresses: async () => publicAddresses,
+        });
+
+        assert.equal(result, true);
+    } finally {
+        https.get = originalGet;
+    }
+});
 
 async function withServer(router, callback) {
     const app = express();
@@ -151,7 +194,7 @@ test("POST /api/urls 在連線驗證失敗時回傳 400 且不寫入資料庫", 
 
     assert.equal(response.status, 400);
     assert.deepEqual(await response.json(), {
-        message: "URL is not reachable or did not return HTTP 200-399",
+        message: "網址無法連線，或回應狀態不是 200 到 399",
     });
     assert.equal(queryCalled, false);
 });
@@ -186,6 +229,8 @@ test("POST /api/urls 通過連線驗證後維持建立回應格式", async () =>
             id: 7,
             originalUrl: "https://example.com/page",
             shortCode: "public200",
+            passwordProtected: false,
+            isEnabled: true,
         });
     });
 });
